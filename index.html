@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>本地知识问答</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>本地知识问答</h1>
+      <div class="tabs">
+        <button id="tabApiKey" class="tab active" type="button">API Key 模式（云端）</button>
+        <button id="tabLocal" class="tab" type="button">本地知识库模式（离线）</button>
+      </div>
+    </header>
+
+    <section id="panelApiKey" class="panel">
+      <div class="settings-row">
+        <label>服务商
+          <select id="providerSelect">
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </label>
+        <label>API Key
+          <input type="password" id="apiKeyInput" placeholder="粘贴你的 API Key" autocomplete="off" />
+        </label>
+        <label>模型（可选）
+          <input type="text" id="modelInput" placeholder="留空使用默认模型" autocomplete="off" />
+        </label>
+      </div>
+      <p class="hint">API Key 仅保存在本次运行内存中，不会写入磁盘。问题会直接发送给对应云端服务商，不查询本地文件。</p>
+    </section>
+
+    <section id="panelLocal" class="panel hidden">
+      <div class="local-controls">
+        <button id="btnSelectFiles" type="button">选择文件</button>
+        <button id="btnSelectFolder" type="button">选择文件夹</button>
+        <button id="btnClearKb" type="button" class="danger">清空知识库</button>
+        <span id="ollamaStatus" class="status-badge">检测 Ollama 中...</span>
+      </div>
+      <div id="kbStatus" class="kb-status">知识库：0 段，来自 0 个文件</div>
+      <div id="fileList" class="file-list"></div>
+      <div id="buildProgress" class="progress hidden"></div>
+      <p class="hint">完全离线：文件切块后调用本地 Ollama 生成向量，检索与回答均在本机完成，不联网。</p>
+    </section>
+
+    <main id="chatArea"><div class="empty-hint">在下方输入问题开始对话</div></main>
+
+    <footer>
+      <textarea id="questionInput" placeholder="输入你的问题，按 Enter 发送，Shift+Enter 换行"></textarea>
+      <button id="btnSend" type="button">发送</button>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

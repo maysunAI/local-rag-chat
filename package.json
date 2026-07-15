@@ -1,0 +1,17 @@
+{
+  "name": "local-knowledge-chat",
+  "version": "1.0.0",
+  "description": "双模式知识问答桌面应用（API Key 云端模式 + 本地知识库离线模式）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "maysunAI",
+  "license": "MIT",
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0"
+  }
+}
